@@ -60,6 +60,22 @@ DevSecOps_Project/
 - автоматический перевод лобби в статус «собрано» при заполнении слотов;
 - история завершённых матчей.
 
+## История разработки
+
+Работа ведётся по минимальному GitHub-workflow: `main` → ветка → коммиты → merge.
+
+| Ветка | Назначение |
+| --- | --- |
+| `feature/readme` | раздел с возможностями проекта в README |
+| `feature/api-plan` | маршруты Gateway и коды ошибок в плане API |
+| `feature/status-banner` | формулировка статуса проекта |
+| `fix/conflict-demo` | демонстрационная правка той же строки README |
+
+- Граф веток: https://github.com/BavinStepan/DevSecOps_Project/network
+- Конфликт и его исправление: [docs/git-conflict.md](docs/git-conflict.md)
+- Шпаргалка для защиты: [docs/defense-notes.md](docs/defense-notes.md)
+- План работ по контрольным точкам: [docs/roadmap.md](docs/roadmap.md)
+
 ## Статус проекта
 
 Текущий этап: КТ1 закрыта (документация и история Git оформлены), параллельно идёт КТ2 — Linux-окружение.
