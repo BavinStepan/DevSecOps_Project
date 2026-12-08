@@ -104,3 +104,30 @@ Client -> API Gateway -> lobby-service  -> player-service (проверка иг
 | `PLAYER_SERVICE_URL` | lobby-service, match-service |
 | `LOBBY_SERVICE_URL` | match-service |
 | `ASPNETCORE_URLS` | все сервисы, порт прослушивания |
+
+## API Gateway
+
+Единая точка входа для клиента. Проксирует запросы к сервисам по префиксу пути
+и проверяет API-ключ клиента (заголовок `X-Api-Key`).
+
+| Префикс Gateway | Куда проксируется |
+| --- | --- |
+| `/api/players/**` | `player-service` |
+| `/api/lobbies/**` | `lobby-service` |
+| `/api/matches/**` | `match-service` |
+
+Зачем нужен Gateway:
+
+- клиент знает один адрес, а не три;
+- проверка ключа и ограничение частоты запросов делаются в одном месте;
+- внутренние адреса сервисов не выходят наружу.
+
+## Валидация и коды ошибок
+
+| Ситуация | Код | Ответ |
+| --- | --- | --- |
+| нет обязательного поля | 400 | `{ "error": "game is required", "code": 400 }` |
+| игрок не найден | 404 | `{ "error": "player not found", "code": 404 }` |
+| в лобби нет свободных мест | 409 | `{ "error": "lobby is full", "code": 409 }` |
+| повторная заявка того же игрока | 409 | `{ "error": "application already exists", "code": 409 }` |
+| нет или неверный API-ключ | 401 | `{ "error": "unauthorized", "code": 401 }` |
