@@ -5,7 +5,7 @@
 
 | КТ | Тема | Баллы | Артефакты в этом репозитории | Статус |
 | --- | --- | --- | --- | --- |
-| КТ1 | Git workflow | 5 | история коммитов, 3 ветки, merge, `docs/git-conflict.md` | в работе |
+| КТ1 | Git workflow | 5 | история коммитов, 3 ветки, merge, `docs/git-conflict.md` | готово |
 | КТ2 | Linux (отдельно) | 10 | `docs/linux-report.md` + скриншоты | не начато |
 | КТ3 | Контейнер | 10 | `src/player-service` + `Dockerfile` + вывод `docker build` / `docker run` / `docker logs` | не начато |
 | КТ4 | Compose | 10 | `docker-compose.yml`, PostgreSQL, CRUD-проверки | не начато |
