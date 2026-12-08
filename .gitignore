@@ -1,0 +1,31 @@
+# .NET сборка
+bin/
+obj/
+[Dd]ebug/
+[Rr]elease/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# IDE
+.vs/
+.idea/
+.vscode/
+*.swp
+
+# Локальные настройки и секреты
+.env
+*.local.json
+appsettings.Development.json
+*.pfx
+*.pem
+
+# Данные и артефакты контейнеров
+db_data/
+*.log
+logs/
+
+# ОС
+Thumbs.db
+.DS_Store
