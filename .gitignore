@@ -29,3 +29,4 @@ logs/
 # ОС
 Thumbs.db
 .DS_Store
+build.log*
