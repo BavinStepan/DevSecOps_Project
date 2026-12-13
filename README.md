@@ -33,11 +33,11 @@ GameLFG - это сервис, в котором игрок создаёт ло�
 
 ## Технологии
 
-- .NET / ASP.NET Core (minimal API) - все сервисы
-- PostgreSQL 16 - единая база как отдельный сервис Docker Compose
-- Redis - кеш списка активных лобби
-- Docker + Docker Compose - сборка и запуск всей системы
-- GitHub - репозиторий, ветки, история изменений
+1. .NET / ASP.NET Core (minimal API) - все сервисы
+2. PostgreSQL 16 - единая база как отдельный сервис Docker Compose
+3. Redis - кеш списка активных лобби
+4. Docker + Docker Compose - сборка и запуск всей системы
+5. GitHub - репозиторий, ветки, история изменений
 
 ## Структура репозитория
 
@@ -54,11 +54,11 @@ DevSecOps_Project/
 
 ## Возможности
 
-- профили игроков с рангом и регионом;
-- создание лобби под игру и режим;
-- заявки на вступление и управление ими;
-- автоматический перевод лобби в статус "собрано" при заполнении слотов;
-- история завершённых матчей.
+1. профили игроков с рангом и регионом;
+2. создание лобби под игру и режим;
+3. заявки на вступление и управление ими;
+4. автоматический перевод лобби в статус "собрано" при заполнении слотов;
+5. история завершённых матчей.
 
 ## История разработки
 
@@ -71,9 +71,9 @@ DevSecOps_Project/
 | `feature/status-banner` | формулировка статуса проекта |
 | `fix/conflict-demo` | демонстрационная правка той же строки README |
 
-- Граф веток: https://github.com/BavinStepan/DevSecOps_Project/network
-- Конфликт и его исправление: [docs/git-conflict.md](docs/git-conflict.md)
-- План работ по контрольным точкам: [docs/roadmap.md](docs/roadmap.md)
+1. Граф веток: https://github.com/BavinStepan/DevSecOps_Project/network
+2. Конфликт и его исправление: [docs/git-conflict.md](docs/git-conflict.md)
+3. План работ по контрольным точкам: [docs/roadmap.md](docs/roadmap.md)
 
 ## Проверка по этапам
 
@@ -84,7 +84,7 @@ DevSecOps_Project/
 | --- | --- | --- |
 | КТ1 Git workflow | `kt1` | документация, история веток, `docs/git-conflict.md` |
 | КТ2 Linux | `kt2` | `docs/linux-report.md` (работа отдельная, сдаётся отчётом) |
-| КТ3 Контейнер | `kt3` | `src/player-service`, `Dockerfile`, подтверждения сборки |
+| КТ3 Контейнер | `kt3` | `docs/kt3-container-evidence.md`, `src/player-service/Dockerfile` |
 | КТ4 Compose | `kt4` | `docker-compose.yml`, PostgreSQL, CRUD-проверки |
 | КТ5 Архитектура | `kt5` | `docs/architecture.drawio`, экспорт PNG |
 | КТ6 Финальный проект | `kt6` | три сервиса, gateway, README, видео-защита |

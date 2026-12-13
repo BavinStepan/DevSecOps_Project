@@ -8,8 +8,8 @@
    `feature/status-banner` и `fix/conflict-demo`.
 2. В обеих ветках изменили **одну и ту же строку** в `README.md` - раздел "Статус проекта":
 
-   - `feature/status-banner`: `Текущий этап: КТ1 закрыта - документация и история Git готовы.`
-   - `fix/conflict-demo`: `Текущий этап: КТ2 - готовим Linux-окружение, контейнеризация ждёт своей очереди.`
+   1. `feature/status-banner`: `Текущий этап: КТ1 закрыта - документация и история Git готовы.`
+   2. `fix/conflict-demo`: `Текущий этап: КТ2 - готовим Linux-окружение, контейнеризация ждёт своей очереди.`
 
 3. `feature/status-banner` влили в `main` через `git merge --no-ff` - прошло без конфликта,
    потому что в `main` эта строка не менялась.
@@ -34,8 +34,8 @@ Automatic merge failed; fix conflicts and then commit the result.
 >>>>>>> fix/conflict-demo
 ```
 
-- `HEAD` - версия, которая уже была в `main`;
-- ниже `=======` - версия из вливаемой ветки `fix/conflict-demo`.
+1. `HEAD` - версия, которая уже была в `main`;
+2. ниже `=======` - версия из вливаемой ветки `fix/conflict-demo`.
 
 ## Как решили
 
