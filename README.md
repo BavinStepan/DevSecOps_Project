@@ -2,6 +2,17 @@
 
 Учебный проект по дисциплине "Введение в DevSecOps" (IThub).
 
+## Где смотреть отчёты по этапам
+
+Каждая контрольная точка закрыта отдельным отчётом с командами и реальным выводом. Полный список с хешами коммитов: [docs/README.md](docs/README.md).
+
+1. КТ1 Git: [docs/git-conflict.md](docs/git-conflict.md)
+2. КТ2 Linux: [docs/linux-report.md](docs/linux-report.md)
+3. КТ3 Контейнер: [docs/kt3-container-evidence.md](docs/kt3-container-evidence.md)
+4. КТ4 Compose: [docs/kt4-compose-evidence.md](docs/kt4-compose-evidence.md)
+5. КТ5 Архитектура: [docs/architecture.md](docs/architecture.md)
+6. КТ6 Финал: [docs/final-report.md](docs/final-report.md)
+
 ## О проекте
 
 Игроки часто ищут напарников вручную: в чатах, на форумах, в случайных Discord-каналах.
@@ -43,14 +54,16 @@ GameLFG - это сервис, в котором игрок создаёт ло�
 
 ```text
 DevSecOps_Project/
-  README.md          - описание проекта и инструкция запуска
-  project-notes.md   - заметки: идея, сценарий, сущности, границы
-  api-plan.md        - план API всех трёх сервисов
-  docs/              - материалы по контрольным точкам и защите
-  .gitignore         - исключения для .NET и локальных настроек
+  README.md            - описание проекта, инструкция запуска, ссылки на отчёты
+  docker-compose.yml   - сервис и PostgreSQL для локального запуска
+  project-notes.md     - заметки: идея, сценарий, сущности, границы
+  api-plan.md          - план API всех трёх сервисов
+  docs/                - отчёты по контрольным точкам, см. docs/README.md
+  src/player-service/  - сервис профилей: код, Dockerfile, конфиги
+  .gitignore           - исключения для .NET и локальных настроек
 ```
 
-Каталоги сервисов (`src/player-service` и т.д.) появятся на этапе контейнеризации.
+Сейчас в `src` только `player-service`. Остальные два сервиса и шлюз появятся на этапе финального проекта.
 
 ## Возможности
 
