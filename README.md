@@ -99,7 +99,7 @@ DevSecOps_Project/
 | КТ2 Linux | `kt2` | `docs/linux-report.md` (работа отдельная, сдаётся отчётом) |
 | КТ3 Контейнер | `kt3` | `docs/kt3-container-evidence.md`, `src/player-service/Dockerfile` |
 | КТ4 Compose | `kt4` | `docs/kt4-compose-evidence.md`, `docker-compose.yml` |
-| КТ5 Архитектура | `kt5` | `docs/architecture.drawio`, экспорт PNG |
+| КТ5 Архитектура | `kt5` | `docs/architecture.md`, `docs/architecture.drawio`, PNG |
 | КТ6 Финальный проект | `kt6` | три сервиса, gateway, README, видео-защита |
 
 Список тегов: https://github.com/BavinStepan/DevSecOps_Project/tags
@@ -108,4 +108,4 @@ DevSecOps_Project/
 
 ## Статус проекта
 
-Текущий этап: КТ1, КТ2, КТ3 и КТ4 закрыты. Дальше по плану: диаграммы C4 (КТ5), три сервиса и шлюз (КТ6).
+Текущий этап: КТ1 - КТ5 закрыты. Остался финальный проект (КТ6): три сервиса, шлюз и видео-защита.
