@@ -5,12 +5,14 @@
 
 | КТ | Тема | Баллы | Артефакты в этом репозитории | Статус |
 | --- | --- | --- | --- | --- |
-| КТ1 | Git workflow | 5 | история коммитов, 3 ветки, merge, `docs/git-conflict.md` | готово |
-| КТ2 | Linux (отдельно) | 10 | `docs/linux-report.md` + скриншоты | не начато |
-| КТ3 | Контейнер | 10 | `src/player-service` + `Dockerfile` + вывод `docker build` / `docker run` / `docker logs` | не начато |
-| КТ4 | Compose | 10 | `docker-compose.yml`, PostgreSQL, CRUD-проверки | не начато |
-| КТ5 | Архитектура C4 | 10 | `docs/architecture.drawio`, `docs/architecture.png`, `docs/architecture.md` | не начато |
+| КТ1 | Git workflow | 5 | история коммитов, 4 ветки, разобранный merge-конфликт, `docs/git-conflict.md` | готово, тег `kt1` |
+| КТ2 | Linux (отдельно) | 10 | `docs/linux-report.md`, скриншоты в `docs/kt2-screens`, PDF для сдачи | готово, тег `kt2` |
+| КТ3 | Контейнер | 10 | `src/player-service/Dockerfile`, `docs/kt3-container-evidence.md` (сборка, запуск, CRUD) | готово, тег `kt3` |
+| КТ4 | Compose | 10 | `docker-compose.yml`, PostgreSQL 16, `docs/kt4-compose-evidence.md` | готово, тег `kt4` |
+| КТ5 | Архитектура C4 | 10 | `docs/architecture.drawio`, `docs/architecture.png`, `docs/architecture.md` | следующее |
 | КТ6 | Финальный проект | 55 | три сервиса, gateway, Compose, README, видео-защита | не начато |
+
+Хеши коммитов по закрытым этапам: [stages.md](stages.md).
 
 ## Принцип
 
@@ -19,9 +21,9 @@
 
 ## Порядок работ
 
-1. КТ1 - документация и история Git. Кода ещё нет, это нормально по заданию.
-2. КТ2 - Linux-окружение и отчёт, параллельно с КТ1 по времени.
-3. КТ3 - первый сервис и Dockerfile.
-4. КТ4 - база данных и Compose, полный CRUD.
-5. КТ5 - схемы C4 по уже работающей системе.
+1. КТ1 - документация и история Git. Сделано, тег `kt1`.
+2. КТ2 - Linux-окружение и отдельный отчёт с скриншотами. Сделано, тег `kt2`.
+3. КТ3 - первый сервис и Dockerfile, запуск контейнера. Сделано, тег `kt3`.
+4. КТ4 - база данных и Compose, полный CRUD, проверка сохранности данных. Сделано, тег `kt4`.
+5. КТ5 - схемы C4 по уже работающей системе. Следующий шаг.
 6. КТ6 - остальные сервисы, gateway, сборка всего вместе, видео.
