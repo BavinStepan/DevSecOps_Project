@@ -4,9 +4,9 @@ namespace PlayerService.Data;
 
 public static class DbInitializer
 {
-    // База в compose может подняться позже сервиса, поэтому схему создаём с повторами.
-    // В учебном проекте EnsureCreated достаточно; в реальном - EF-миграции и отдельный шаг деплоя.
-    public static async Task EnsureDatabaseAsync(IServiceProvider services, ILogger logger, CancellationToken ct = default)
+    // База в compose может подняться позже сервиса, поэтому ждём её с повторами.
+    // Схема накатывается миграциями: в общей базе несколько сервисов, каждый владеет своей схемой.
+    public static async Task MigrateDatabaseAsync(IServiceProvider services, ILogger logger, CancellationToken ct = default)
     {
         const int attempts = 15;
 
@@ -17,8 +17,8 @@ public static class DbInitializer
                 using var scope = services.CreateScope();
                 var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
 
-                await db.Database.EnsureCreatedAsync(ct);
-                logger.LogInformation("database is ready (attempt {Attempt})", attempt);
+                await db.Database.MigrateAsync(ct);
+                logger.LogInformation("database migrations applied (attempt {Attempt})", attempt);
                 return;
             }
             catch (Exception ex) when (attempt < attempts)

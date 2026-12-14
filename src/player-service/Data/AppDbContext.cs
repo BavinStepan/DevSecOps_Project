@@ -9,6 +9,9 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        // Одна база на все сервисы, поэтому у каждого своя схема
+        modelBuilder.HasDefaultSchema("player");
+
         var player = modelBuilder.Entity<Player>();
 
         player.ToTable("players");

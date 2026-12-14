@@ -24,6 +24,22 @@ services:
       - backend
     restart: unless-stopped
 
+  redis:
+    image: redis:7-alpine
+    container_name: gamelfg-redis
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    ports:
+      # Тоже только для отладки через redis-cli с хоста
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli ping | grep PONG"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    networks:
+      - backend
+    restart: unless-stopped
+
   player-service:
     build:
       context: ./src/player-service
@@ -44,7 +60,42 @@ services:
       interval: 10s
       timeout: 3s
       retries: 5
-      start_period: 15s
+      start_period: 20s
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    networks:
+      - backend
+    restart: unless-stopped
+
+  lobby-service:
+    build:
+      context: ./src/lobby-service
+      dockerfile: Dockerfile
+    image: lobby-service:1.0
+    container_name: gamelfg-lobby
+    environment:
+      ASPNETCORE_URLS: http://+:8080
+      ASPNETCORE_ENVIRONMENT: Production
+      ConnectionStrings__Default: "Host=db;Port=5432;Database=app;Username=postgres;Password=1234"
+      ConnectionStrings__Redis: "redis:6379"
+      PlayerService__BaseUrl: "http://player-service:8080"
+    ports:
+      - "8082:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      player-service:
+        condition: service_started
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8080/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 25s
     security_opt:
       - no-new-privileges:true
     cap_drop:

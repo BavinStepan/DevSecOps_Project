@@ -14,7 +14,7 @@ builder.Services.AddDbContext<AppDbContext>(options => options.UseNpgsql(connect
 var app = builder.Build();
 
 // Схему создаём на старте: база в compose поднимается параллельно с сервисом
-await DbInitializer.EnsureDatabaseAsync(app.Services, app.Logger);
+await DbInitializer.MigrateDatabaseAsync(app.Services, app.Logger);
 
 app.MapGet("/", () => Results.Ok(new
 {
