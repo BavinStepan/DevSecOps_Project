@@ -85,7 +85,7 @@ DevSecOps_Project/
 | КТ1 Git workflow | `kt1` | документация, история веток, `docs/git-conflict.md` |
 | КТ2 Linux | `kt2` | `docs/linux-report.md` (работа отдельная, сдаётся отчётом) |
 | КТ3 Контейнер | `kt3` | `docs/kt3-container-evidence.md`, `src/player-service/Dockerfile` |
-| КТ4 Compose | `kt4` | `docker-compose.yml`, PostgreSQL, CRUD-проверки |
+| КТ4 Compose | `kt4` | `docs/kt4-compose-evidence.md`, `docker-compose.yml` |
 | КТ5 Архитектура | `kt5` | `docs/architecture.drawio`, экспорт PNG |
 | КТ6 Финальный проект | `kt6` | три сервиса, gateway, README, видео-защита |
 
@@ -95,4 +95,4 @@ DevSecOps_Project/
 
 ## Статус проекта
 
-Текущий этап: КТ1, КТ2 и КТ3 закрыты. Дальше по плану: Postgres в Docker Compose (КТ4), диаграммы C4 (КТ5), три сервиса и шлюз (КТ6).
+Текущий этап: КТ1, КТ2, КТ3 и КТ4 закрыты. Дальше по плану: диаграммы C4 (КТ5), три сервиса и шлюз (КТ6).
