@@ -1,45 +1,42 @@
-using System.Collections.Concurrent;
+using Microsoft.EntityFrameworkCore;
+using PlayerService.Data;
+using PlayerService.Endpoints;
 
 var builder = WebApplication.CreateBuilder(args);
+
+// Строка подключения приходит из переменной окружения ConnectionStrings__Default (compose),
+// локальный фолбэк нужен только для запуска вне контейнера
+var connectionString = builder.Configuration.GetConnectionString("Default")
+    ?? "Host=localhost;Port=5432;Database=app;Username=postgres;Password=1234";
+
+builder.Services.AddDbContext<AppDbContext>(options => options.UseNpgsql(connectionString));
+
 var app = builder.Build();
 
-// Пока данные в памяти: база появится на этапе Docker Compose.
-var players = new ConcurrentDictionary<int, Player>();
-var nextId = 0;
+// Схему создаём на старте: база в compose поднимается параллельно с сервисом
+await DbInitializer.EnsureDatabaseAsync(app.Services, app.Logger);
 
-app.MapGet("/health", () => Results.Ok(new
+app.MapGet("/", () => Results.Ok(new
 {
-    status = "ok",
     service = "player-service",
-    time = DateTimeOffset.UtcNow
+    version = "1.0",
+    endpoints = new[] { "GET /health", "GET /players", "GET /players/{id}", "POST /players", "PUT /players/{id}", "DELETE /players/{id}" }
 }));
 
-app.MapGet("/players", () => Results.Ok(players.Values.OrderBy(p => p.Id)));
-
-app.MapGet("/players/{id:int}", (int id) =>
-    players.TryGetValue(id, out var player)
-        ? Results.Ok(player)
-        : Results.NotFound(new { error = "player not found", code = 404 }));
-
-app.MapPost("/players", (PlayerRequest request) =>
+// Healthcheck проверяет и сам сервис, и доступность базы: если база упала, отдаём 503
+app.MapGet("/health", async (AppDbContext db, CancellationToken ct) =>
 {
-    if (string.IsNullOrWhiteSpace(request.Nickname))
-        return Results.BadRequest(new { error = "nickname is required", code = 400 });
+    var dbOk = await db.Database.CanConnectAsync(ct);
 
-    var id = Interlocked.Increment(ref nextId);
-    var player = new Player(id, request.Nickname, request.Game, request.Rank, request.Region);
-    players[id] = player;
-
-    return Results.Created($"/players/{id}", player);
+    return Results.Json(new
+    {
+        status = dbOk ? "ok" : "degraded",
+        service = "player-service",
+        database = dbOk ? "up" : "down",
+        time = DateTimeOffset.UtcNow
+    }, statusCode: dbOk ? StatusCodes.Status200OK : StatusCodes.Status503ServiceUnavailable);
 });
 
-app.MapDelete("/players/{id:int}", (int id) =>
-    players.TryRemove(id, out _)
-        ? Results.NoContent()
-        : Results.NotFound(new { error = "player not found", code = 404 }));
+app.MapPlayerEndpoints();
 
 app.Run();
-
-record Player(int Id, string Nickname, string Game, string Rank, string Region);
-
-record PlayerRequest(string Nickname, string Game, string Rank, string Region);
