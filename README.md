@@ -59,11 +59,28 @@ DevSecOps_Project/
   project-notes.md     - заметки: идея, сценарий, сущности, границы
   api-plan.md          - план API всех трёх сервисов
   docs/                - отчёты по контрольным точкам, см. docs/README.md
-  src/player-service/  - сервис профилей: код, Dockerfile, конфиги
+  gateway/nginx.conf   - шлюз: ключ, лимиты, маршрутизация
+  src/player-service/  - сервис профилей: код, Dockerfile, миграции
+  src/lobby-service/   - лобби и заявки, кеш в Redis
+  src/match-service/   - история матчей
   .gitignore           - исключения для .NET и локальных настроек
 ```
 
-Сейчас в `src` только `player-service`. Остальные два сервиса и шлюз появятся на этапе финального проекта.
+## Быстрый старт
+
+```powershell
+cd DevSecOps_Project
+docker compose up -d --build
+docker compose ps
+```
+
+Все API доступны через шлюз на порту 8090, нужен заголовок с ключом:
+
+```powershell
+curl.exe -s -H "X-Api-Key: lfg-demo-key-2026" http://localhost:8090/players
+```
+
+Без ключа шлюз отвечает 401, при превышении лимита - 429. Подробности и доказательства: [docs/final-report.md](docs/final-report.md), сценарий видео: [docs/video-script.md](docs/video-script.md).
 
 ## Возможности
 
@@ -100,7 +117,7 @@ DevSecOps_Project/
 | КТ3 Контейнер | `kt3` | `docs/kt3-container-evidence.md`, `src/player-service/Dockerfile` |
 | КТ4 Compose | `kt4` | `docs/kt4-compose-evidence.md`, `docker-compose.yml` |
 | КТ5 Архитектура | `kt5` | `docs/architecture.md`, `docs/architecture.drawio`, PNG |
-| КТ6 Финальный проект | `kt6` | три сервиса, gateway, README, видео-защита |
+| КТ6 Финальный проект | `kt6` | `docs/final-report.md`, `docs/video-script.md`, три сервиса и шлюз |
 
 Список тегов: https://github.com/BavinStepan/DevSecOps_Project/tags
 
@@ -108,4 +125,4 @@ DevSecOps_Project/
 
 ## Статус проекта
 
-Текущий этап: КТ1 - КТ5 закрыты. Остался финальный проект (КТ6): три сервиса, шлюз и видео-защита.
+Все контрольные точки закрыты: КТ1 - КТ6. Проект собран: три сервиса, шлюз, PostgreSQL, Redis, отчёты и сценарий видео.

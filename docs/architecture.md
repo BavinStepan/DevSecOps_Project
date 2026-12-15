@@ -29,9 +29,9 @@
 
 | Контейнер | Технология | Ответственность | Порт |
 | --- | --- | --- | --- |
-| API Gateway | NGINX или Traefik | единая точка входа, TLS, rate limit, проверка API-key, маршрутизация по путям | 443 / 8080 |
-| player-service | .NET 10 minimal API | профили игроков: ник, игра, ранг, регион | 8081 |
-| lobby-service | .NET 10 minimal API | лобби, заявки, статусы сбора | 8082 |
+| API Gateway | NGINX | единая точка входа, rate limit, проверка API-key, маршрутизация по путям | 8090 |
+| player-service | .NET 10 minimal API | профили игроков: ник, игра, ранг, регион | 8080 |
+| lobby-service | .NET 10 minimal API | лобби, заявки, статусы сбора, кеш в Redis | 8082 |
 | match-service | .NET 10 minimal API | история завершённых матчей | 8083 |
 | PostgreSQL 16 | СУБД в контейнере | хранение данных, схемы `player`, `lobby`, `match`, том `db_data` | 5432 |
 | Redis | кеш в контейнере | список активных лобби, чтобы не бить базу на каждый просмотр | 6379 |
