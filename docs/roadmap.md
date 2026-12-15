@@ -10,7 +10,7 @@
 | КТ3 | Контейнер | 10 | `src/player-service/Dockerfile`, `docs/kt3-container-evidence.md` (сборка, запуск, CRUD) | готово, тег `kt3` |
 | КТ4 | Compose | 10 | `docker-compose.yml`, PostgreSQL 16, `docs/kt4-compose-evidence.md` | готово, тег `kt4` |
 | КТ5 | Архитектура C4 | 10 | `docs/architecture.drawio`, три PNG по уровням, `docs/architecture.md` | готово, тег `kt5` |
-| КТ6 | Финальный проект | 55 | три сервиса, gateway, Compose, README, видео-защита | следующее |
+| КТ6 | Финальный проект | 55 | `docs/final-report.md`, `docs/video-script.md`, три сервиса и шлюз | готово, тег `kt6` |
 
 Хеши коммитов по закрытым этапам: [stages.md](stages.md).
 
@@ -26,4 +26,4 @@
 3. КТ3 - первый сервис и Dockerfile, запуск контейнера. Сделано, тег `kt3`.
 4. КТ4 - база данных и Compose, полный CRUD, проверка сохранности данных. Сделано, тег `kt4`.
 5. КТ5 - схемы C4 по уже работающей системе. Сделано, тег `kt5`.
-6. КТ6 - остальные сервисы, gateway, сборка всего вместе, видео.
+6. КТ6 - остальные сервисы, gateway, сборка всего вместе, видео. Сделано, тег `kt6`.

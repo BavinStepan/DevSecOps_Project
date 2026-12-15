@@ -9,7 +9,7 @@
 | КТ3 | [kt3-container-evidence.md](kt3-container-evidence.md) | Dockerfile и разбор решений, сборка, запуск, non-root, CRUD, логи | `kt3` | `31c3309` |
 | КТ4 | [kt4-compose-evidence.md](kt4-compose-evidence.md) | compose-файл, EF Core и PostgreSQL, CRUD, проверка сохранности данных | `kt4` | `7dc4bdf` |
 | КТ5 | [architecture.md](architecture.md) | схемы C4: контекст, контейнеры, компоненты, описание решений | `kt5` | `186ed3c` |
-| КТ6 | `final-report.md` | итоговый отчёт по трём сервисам и шлюзу | `kt6` | - |
+| КТ6 | [final-report.md](final-report.md) | три сервиса, шлюз, сквозной сценарий, безопасность; сценарий видео в [video-script.md](video-script.md) | `kt6` | `866e55f` |
 
 Скриншоты к КТ2 лежат в папке [kt2-screens](kt2-screens).
 
