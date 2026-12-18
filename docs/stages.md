@@ -9,7 +9,7 @@
 | КТ3. Контейнер | `kt3` | `31c3309` | 13.12.2026 | `docs/kt3-container-evidence.md`, `src/player-service/Dockerfile` |
 | КТ4. Compose | `kt4` | `7dc4bdf` | 14.12.2026 | `docker-compose.yml`, `docs/kt4-compose-evidence.md` |
 | КТ5. Архитектура | `kt5` | `186ed3c` | 14.12.2026 | `docs/architecture.md`, `docs/architecture.drawio`, три PNG |
-| КТ6. Финальный проект | `kt6` | `866e55f` | 15.12.2026 | `docs/final-report.md`, `docs/video-script.md`, три сервиса и шлюз |
+| КТ6. Финальный проект | `kt6` | `866e55f` | 15.12.2026 | `docs/final-report.md`, три сервиса и шлюз |
 
 ## Как открыть нужный этап
 

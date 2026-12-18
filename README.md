@@ -80,7 +80,7 @@ docker compose ps
 curl.exe -s -H "X-Api-Key: lfg-demo-key-2026" http://localhost:8090/players
 ```
 
-Без ключа шлюз отвечает 401, при превышении лимита - 429. Подробности и доказательства: [docs/final-report.md](docs/final-report.md), сценарий видео: [docs/video-script.md](docs/video-script.md).
+Без ключа шлюз отвечает 401, при превышении лимита - 429. Подробности и доказательства: [docs/final-report.md](docs/final-report.md).
 
 ## Возможности
 
@@ -117,7 +117,7 @@ curl.exe -s -H "X-Api-Key: lfg-demo-key-2026" http://localhost:8090/players
 | КТ3 Контейнер | `kt3` | `docs/kt3-container-evidence.md`, `src/player-service/Dockerfile` |
 | КТ4 Compose | `kt4` | `docs/kt4-compose-evidence.md`, `docker-compose.yml` |
 | КТ5 Архитектура | `kt5` | `docs/architecture.md`, `docs/architecture.drawio`, PNG |
-| КТ6 Финальный проект | `kt6` | `docs/final-report.md`, `docs/video-script.md`, три сервиса и шлюз |
+| КТ6 Финальный проект | `kt6` | `docs/final-report.md`, три сервиса, шлюз, сквозной сценарий |
 
 Список тегов: https://github.com/BavinStepan/DevSecOps_Project/tags
 
